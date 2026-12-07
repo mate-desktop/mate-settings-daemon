@@ -1009,6 +1009,16 @@ mate_xsettings_manager_start (MateXSettingsManager *manager,
         manager->priv->plugin_settings = g_settings_new (XSETTINGS_PLUGIN_SCHEMA);
         g_signal_connect (manager->priv->plugin_settings, "changed", G_CALLBACK (plugin_callback), manager);
 
+#ifdef HAVE_LIBCANBERRA
+        /* Load the GTK event sound module. Playback is controlled
+         * by the event-sounds and input-feedback-sounds settings.
+         */
+        for (i = 0; manager->priv->managers [i]; i++)
+                xsettings_manager_set_string (manager->priv->managers [i],
+                                              "Gtk/Modules",
+                                              "canberra-gtk-module");
+#endif
+
         start_fontconfig_monitor (manager);
 
         for (i = 0; manager->priv->managers [i]; i++)
