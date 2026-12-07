@@ -41,6 +41,11 @@
 #include <pulse/pulseaudio.h>
 #endif
 
+#if defined(HAVE_GUDEV) && defined(HAVE_LIBCANBERRA)
+#include <gudev/gudev.h>
+#include <canberra-gtk.h>
+#endif
+
 #include "msd-sound-manager.h"
 #include "mate-settings-profile.h"
 
@@ -52,6 +57,10 @@ struct _MsdSoundManager
         GSettings *settings;
         GList* monitors;
 #endif /* HAVE_PULSE */
+#if defined(HAVE_GUDEV) && defined(HAVE_LIBCANBERRA)
+        GUdevClient *hardware_monitor;
+        GSettings *hardware_settings;
+#endif
         guint timeout;
 };
 
@@ -254,6 +263,47 @@ register_directory_callback (MsdSoundManager *manager,
 
 #endif
 
+#if defined(HAVE_GUDEV) && defined(HAVE_LIBCANBERRA)
+
+static void
+hardware_event_cb (GUdevClient *client G_GNUC_UNUSED,
+                   const gchar *action,
+                   GUdevDevice *device,
+                   MsdSoundManager *manager)
+{
+        const gchar *event_id;
+        gint result;
+
+        /* Ignore USB interfaces and other non-device events. */
+        if (g_strcmp0 (g_udev_device_get_subsystem (device), "usb") != 0 ||
+            g_strcmp0 (g_udev_device_get_devtype (device), "usb_device") != 0)
+                return;
+
+        if (g_strcmp0 (action, "add") == 0)
+                event_id = "device-added";
+        else if (g_strcmp0 (action, "remove") == 0)
+                event_id = "device-removed";
+        else
+                return;
+
+        if (!g_settings_get_boolean (manager->hardware_settings,
+                                     "event-sounds"))
+                return;
+
+        g_debug ("Playing hardware event sound: %s", event_id);
+
+        result = ca_context_play (ca_gtk_context_get (), 0,
+                                  CA_PROP_EVENT_ID, event_id,
+                                  CA_PROP_EVENT_DESCRIPTION, event_id,
+                                  NULL);
+
+        if (result < 0)
+                g_debug ("Hardware event sound failed: %s",
+                         ca_strerror (result));
+}
+
+#endif
+
 gboolean
 msd_sound_manager_start (MsdSoundManager *manager,
                          GError **error)
@@ -266,6 +316,16 @@ msd_sound_manager_start (MsdSoundManager *manager,
 
         g_debug ("Starting sound manager");
         mate_settings_profile_start (NULL);
+
+#if defined(HAVE_GUDEV) && defined(HAVE_LIBCANBERRA)
+        const gchar * const subsystems[] = { "usb", NULL };
+
+        manager->hardware_settings = g_settings_new (MATE_SOUND_SCHEMA);
+        manager->hardware_monitor = g_udev_client_new (subsystems);
+
+        g_signal_connect (manager->hardware_monitor, "uevent",
+                          G_CALLBACK (hardware_event_cb), manager);
+#endif
 
 #ifdef HAVE_PULSE
 
@@ -310,6 +370,16 @@ void
 msd_sound_manager_stop (MsdSoundManager *manager)
 {
         g_debug ("Stopping sound manager");
+
+#if defined(HAVE_GUDEV) && defined(HAVE_LIBCANBERRA)
+        if (manager->hardware_monitor != NULL) {
+                g_signal_handlers_disconnect_by_data (
+                        manager->hardware_monitor, manager);
+                g_clear_object (&manager->hardware_monitor);
+        }
+
+        g_clear_object (&manager->hardware_settings);
+#endif
 
 #ifdef HAVE_PULSE
         if (manager->settings != NULL) {

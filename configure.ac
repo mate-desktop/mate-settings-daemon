@@ -365,6 +365,24 @@ fi
 AC_SUBST(LIBCANBERRA_CFLAGS)
 AC_SUBST(LIBCANBERRA_LIBS)
 
+have_gudev=no
+AC_ARG_WITH([gudev],
+    [AS_HELP_STRING([--without-gudev],
+        [Disable USB hardware event sounds (default: auto)])],
+    [with_gudev=$withval], [with_gudev=auto])
+
+if test "x$with_gudev" != "xno"; then
+    PKG_CHECK_MODULES([GUDEV], [gudev-1.0],
+        [AC_DEFINE([HAVE_GUDEV], [1],
+            [Define if GUdev is available])
+         have_gudev=yes], [have_gudev=no])
+    if test "x$have_gudev" = "xno" -a "x$with_gudev" = "xyes"; then
+        AC_MSG_ERROR([GUdev support requested but library not found])
+    fi
+fi
+AC_SUBST(GUDEV_CFLAGS)
+AC_SUBST(GUDEV_LIBS)
+
 have_libmatemixer=no
 AC_ARG_WITH(libmatemixer,
     AS_HELP_STRING([--without-libmatemixer], [Disable volume event handling (default: auto)]),
@@ -598,6 +616,7 @@ Configure summary:
     Libnotify support .......: ${have_libnotify}
     Libatspi support ........: ${have_libatspi}
     Libcanberra support .....: ${have_libcanberra}
+    GUdev support ...........: ${have_gudev}
     Libmatemixer support ....: ${have_libmatemixer}
     Smartcard support .......: ${have_smartcard_support}
     RFKill support ..........: ${enable_rfkill}
