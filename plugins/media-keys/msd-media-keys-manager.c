@@ -705,6 +705,27 @@ update_dialog (MsdMediaKeysManager *manager,
                                           MSD_MEDIA_KEYS_WINDOW_ACTION_VOLUME);
         dialog_show (manager);
 
+        /* Announce volume changes without moving keyboard focus. */
+        AtkObject *accessible = gtk_widget_get_accessible (manager->priv->dialog);
+
+        if (g_signal_lookup ("announcement", ATK_TYPE_OBJECT) != 0) {
+                gchar *announcement;
+
+                if (is_mic)
+                        announcement = g_strdup (muted ?
+                                                 _("Microphone muted") :
+                                                 _("Microphone unmuted"));
+                else if (muted)
+                        announcement = g_strdup (_("Volume muted"));
+                else
+                        announcement = g_strdup_printf (_("Volume, %u percent"),
+                                                        volume);
+
+                g_signal_emit_by_name (accessible, "announcement", announcement);
+                g_free (announcement);
+        }
+
+
 #ifdef HAVE_LIBCANBERRA
         if (quiet == FALSE && sound_changed != FALSE && muted == FALSE && is_mic == FALSE)
                 ca_gtk_play_for_widget (manager->priv->dialog, 0,
