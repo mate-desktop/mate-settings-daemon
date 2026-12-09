@@ -5,6 +5,7 @@ enabled_plugins =	\
 	a11y-settings	\
 	background	\
 	clipboard	\
+	color		\
 	datetime	\
 	dummy		\
 	housekeeping	\

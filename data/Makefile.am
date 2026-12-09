@@ -11,6 +11,7 @@ msd_gschemas_in = \
 	org.mate.SettingsDaemon.plugins.a11y-settings.gschema.xml.in \
 	org.mate.SettingsDaemon.plugins.background.gschema.xml.in \
 	org.mate.SettingsDaemon.plugins.clipboard.gschema.xml.in \
+	org.mate.SettingsDaemon.plugins.color.gschema.xml.in \
 	org.mate.SettingsDaemon.plugins.datetime.gschema.xml.in \
 	org.mate.SettingsDaemon.plugins.housekeeping.gschema.xml.in \
 	org.mate.SettingsDaemon.plugins.keybindings.gschema.xml.in \

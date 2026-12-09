@@ -183,6 +183,14 @@ if test "x${enable_wayland}" != "xno"; then
 fi
 AM_CONDITIONAL(BUILD_WAYLAND, test "x${have_wayland}" = "xyes")
 
+dnl ---------------------------------------------------------------------------
+dnl - Color plugin (night light): RandR gamma on X11
+dnl ---------------------------------------------------------------------------
+
+PKG_CHECK_MODULES(XCB_RANDR, xcb xcb-randr)
+AC_CHECK_FUNC(timerfd_create,
+              [AC_DEFINE(HAVE_TIMERFD, 1, [Define if timerfd_create is available])])
+
 PKG_CHECK_MODULES(DCONF, dconf >= 0.13.4)
 
 AC_PATH_PROG(GLIB_GENMARSHAL, glib-genmarshal)
@@ -513,6 +521,7 @@ plugins/a11y-keyboard/Makefile
 plugins/a11y-settings/Makefile
 plugins/background/Makefile
 plugins/clipboard/Makefile
+plugins/color/Makefile
 plugins/common/Makefile
 plugins/datetime/Makefile
 plugins/dummy/Makefile
@@ -545,6 +554,7 @@ data/org.mate.SettingsDaemon.plugins.a11y-keyboard.gschema.xml
 data/org.mate.SettingsDaemon.plugins.a11y-settings.gschema.xml
 data/org.mate.SettingsDaemon.plugins.background.gschema.xml
 data/org.mate.SettingsDaemon.plugins.clipboard.gschema.xml
+data/org.mate.SettingsDaemon.plugins.color.gschema.xml
 data/org.mate.SettingsDaemon.plugins.datetime.gschema.xml
 data/org.mate.SettingsDaemon.plugins.housekeeping.gschema.xml
 data/org.mate.SettingsDaemon.plugins.keybindings.gschema.xml
