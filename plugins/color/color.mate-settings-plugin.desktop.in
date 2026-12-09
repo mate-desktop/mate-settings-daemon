@@ -1,0 +1,8 @@
+[MATE Settings Plugin]
+Module=color
+IAge=0
+Name=Color
+Description=Night light: make the screen warmer at night
+Authors=Richard Hughes;Kerem Soke
+Copyright=Copyright © 2017 Richard Hughes, © 2026 Kerem Soke
+Website=

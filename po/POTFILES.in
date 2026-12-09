@@ -11,6 +11,7 @@ data/org.mate.SettingsDaemon.plugins.a11y-keyboard.gschema.xml.in
 data/org.mate.SettingsDaemon.plugins.a11y-settings.gschema.xml.in
 data/org.mate.SettingsDaemon.plugins.background.gschema.xml.in
 data/org.mate.SettingsDaemon.plugins.clipboard.gschema.xml.in
+data/org.mate.SettingsDaemon.plugins.color.gschema.xml.in
 data/org.mate.SettingsDaemon.plugins.datetime.gschema.xml.in
 data/org.mate.SettingsDaemon.plugins.housekeeping.gschema.xml.in
 data/org.mate.SettingsDaemon.plugins.keybindings.gschema.xml.in
@@ -35,6 +36,7 @@ plugins/a11y-keyboard/msd-a11y-preferences-dialog.ui
 plugins/a11y-settings/a11y-settings.mate-settings-plugin.desktop.in
 plugins/background/background.mate-settings-plugin.desktop.in
 plugins/clipboard/clipboard.mate-settings-plugin.desktop.in
+plugins/color/color.mate-settings-plugin.desktop.in
 plugins/datetime/org.mate.settingsdaemon.datetimemechanism.policy.in
 plugins/dummy/dummy.mate-settings-plugin.desktop.in
 plugins/housekeeping/housekeeping.mate-settings-plugin.desktop.in
