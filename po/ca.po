@@ -1,26 +1,28 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR MATE Desktop Environment team
 # This file is distributed under the same license as the mate-settings-daemon package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
-# Translators:
 # Albert Català <casulleres@gmail.com>, 2018
 # Stefano Karapetsas <stefano@karapetsas.com>, 2019
 # Robert Antoni Buj i Gelonch <rbuj@fedoraproject.org>, 2022
-# 
+# naly zzwd <xeanhort007@gmail.com>, 2026.
+#
+# Translators:
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: mate-settings-daemon 1.26.0\n"
 "Report-Msgid-Bugs-To: https://mate-desktop.org/\n"
 "POT-Creation-Date: 2022-10-29 15:35+0200\n"
-"PO-Revision-Date: 2018-03-12 08:16+0000\n"
-"Last-Translator: Robert Antoni Buj i Gelonch <rbuj@fedoraproject.org>, 2022\n"
-"Language-Team: Catalan (https://app.transifex.com/mate/teams/13566/ca/)\n"
+"PO-Revision-Date: 2026-12-13 18:18+0000\n"
+"Last-Translator: naly zzwd <xeanhort007@gmail.com>\n"
+"Language-Team: Catalan <https://translate.fedoraproject.org/projects/mate-"
+"desktop/applications/mate-settings-daemon/ca/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: ca\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: data/50-accessibility.xml.in:2
 msgid "Accessibility"
@@ -208,6 +210,13 @@ msgid ""
 "movement. If a mouse doesn't support the configured profile, 'default' will "
 "be used."
 msgstr ""
+"Perfil d'acceleració utilitzat per als ratolins connectats. El perfil "
+"d'acceleració es pot establir a per defecte («default»), que utilitza el "
+"perfil d'acceleració per defecte de cada dispositiu; pla («flat»), que "
+"accelera amb un factor constant específic del dispositiu derivat de la "
+"velocitat del punter configurada; o adaptatiu («adaptive»), que adapta "
+"l'acceleració en funció del moviment del ratolí. Si un ratolí no admet el "
+"perfil configurat, s'utilitzarà «default»."
 
 #: data/org.mate.peripherals-mouse.gschema.xml.in:30
 msgid "Drag Threshold"
@@ -274,6 +283,9 @@ msgid ""
 "Set this to one of \"none\", \"lock_screen\", or \"force_logout\". The "
 "action will get performed when the smartcard used for log in is removed."
 msgstr ""
+"Establiu-ho a «none», «lock_screen» o «force_logout». L'acció es durà a "
+"terme quan es tregui la targeta intel·ligent utilitzada per iniciar la "
+"sessió."
 
 #: data/org.mate.peripherals-touchpad.gschema.xml.in:15
 msgid "Disable touchpad while typing"
@@ -411,6 +423,9 @@ msgid ""
 "Swap left and right buttons for left-handed touchpads with 'left', 'right' "
 "for right-handed, 'mouse' to follow the mouse setting."
 msgstr ""
+"Intercanvia els botons esquerre i dret per a ratolins tàctils per a "
+"esquerrans amb «left», «right» per a dretans, o «mouse» per seguir la "
+"configuració del ratolí."
 
 #: data/org.mate.peripherals-touchpad.gschema.xml.in:86
 msgid ""
@@ -439,6 +454,13 @@ msgid ""
 "movement. If a touchpad doesn't support the configured profile, 'default' "
 "will be used."
 msgstr ""
+"Perfil d'acceleració utilitzat per al ratolí tàctil. El perfil d'acceleració "
+"es pot establir a per defecte («default»), que utilitza el perfil "
+"d'acceleració per defecte de cada dispositiu; pla («flat»), que accelera amb "
+"un factor constant específic del dispositiu derivat de la velocitat del "
+"punter configurada; o adaptatiu («adaptive»), que adapta l'acceleració en "
+"funció del moviment al ratolí tàctil. Si un ratolí tàctil no admet el perfil "
+"configurat, s'utilitzarà «default»."
 
 #: data/org.mate.SettingsDaemon.plugins.a11y-keyboard.gschema.xml.in:5
 #: data/org.mate.SettingsDaemon.plugins.a11y-settings.gschema.xml.in:5
@@ -848,6 +870,12 @@ msgid ""
 "monitor settings are not touched at all (unless there is an explicit user "
 "configuration)."
 msgstr ""
+"Normalment, mate-settings-daemon configura els monitors interns i externs "
+"segons els paràmetres turn_on_external_monitors_at_startup i "
+"turn_on_laptop_monitor_at_startup, i determina un mode de clonatge o de "
+"costat a costat adequat. Si establiu aquesta clau a True, això es desactiva "
+"i la configuració dels monitors no es modifica en absolut (tret que hi hagi "
+"una configuració explícita de l'usuari)."
 
 #: data/org.mate.SettingsDaemon.plugins.xrandr.gschema.xml.in:25
 msgid "Turn on external monitor after system boot"
@@ -886,6 +914,11 @@ msgid ""
 "such a file, or has one that does not match the user's setup of monitors, "
 "then the file specified by this key will be used instead."
 msgstr ""
+"El connector XRandR cercarà una configuració per defecte al fitxer "
+"especificat per aquesta clau. És similar al fitxer ~/.config/monitors.xml "
+"que normalment es desa a la carpeta personal dels usuaris. Si un usuari no "
+"té aquest fitxer, o en té un que no coincideix amb la seva configuració de "
+"monitors, s'utilitzarà el fitxer especificat per aquesta clau."
 
 #: data/mate-settings-daemon.desktop.in.in:4
 msgid "MATE Settings Daemon"
@@ -1289,6 +1322,18 @@ msgid ""
 " • The result of <b>%s</b>\n"
 " • The result of <b>%s</b>"
 msgstr ""
+"S'ha produït un error en activar la configuració d'XKB.\n"
+"Pot passar en diverses circumstàncies:\n"
+" • un error a la biblioteca libxklavier\n"
+" • un error al servidor X (utilitats xkbcomp, xmodmap)\n"
+" • un servidor X amb una implementació incompatible de libxkbfile\n"
+"\n"
+"Dades de la versió del servidor X:\n"
+"%s\n"
+"%d\n"
+"Si informeu d'aquesta situació com a error, incloeu-hi:\n"
+" • El resultat de <b>%s</b>\n"
+" • El resultat de <b>%s</b>"
 
 #: plugins/keyboard/msd-keyboard-xkb.c:285
 msgid "_Layouts"
