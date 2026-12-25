@@ -684,18 +684,15 @@ msd_ldsm_clean (void)
                 g_object_unref (ldsm_monitor);
         ldsm_monitor = NULL;
 
-        if (settings) {
-                g_object_unref (settings);
-        }
+        g_clear_object (&settings);
 
         if (dialog) {
                 gtk_widget_destroy (GTK_WIDGET (dialog));
                 dialog = NULL;
         }
 
-        if (ignore_paths) {
-                g_slist_free_full (ignore_paths, g_free);
-        }
+        g_slist_free_full (ignore_paths, g_free);
+        ignore_paths = NULL;
 }
 
 #ifdef TEST

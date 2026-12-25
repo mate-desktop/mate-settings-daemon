@@ -272,8 +272,8 @@ msd_housekeeping_manager_finalize (GObject *object)
                 manager->config_listener_id = 0;
         }
 #endif
-        g_object_unref (manager->settings);
-        manager->settings = NULL;
+        /* Both deactivating the plugin and finalizing the manager stop it */
+        g_clear_object (&manager->settings);
 
         msd_ldsm_clean ();
 
