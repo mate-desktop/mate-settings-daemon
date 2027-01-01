@@ -37,6 +37,7 @@ requires+=(
 	polkit
 	python-packaging
 	which
+	libxcb
 	wayland-protocols
 )
 

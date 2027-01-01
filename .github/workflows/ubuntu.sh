@@ -37,6 +37,7 @@ requires+=(
 	libpulse-dev
 	libstartup-notification0-dev
 	libx11-dev
+	libxcb-randr0-dev
 	libxext-dev
 	libxi-dev
 	libxklavier-dev

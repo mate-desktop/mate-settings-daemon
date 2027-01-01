@@ -38,6 +38,7 @@ requires+=(
 	polkit-devel
 	pulseaudio-libs-devel
 	redhat-rpm-config
+	libxcb-devel
 	wayland-protocols-devel
 )
 
